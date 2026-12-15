@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from ._shared import _make_id
+
 # 2-4 hashes + numbered heading + optional backticks around title + markdown link.
 # The `? after `\`` makes backticks optional (docs/ai-docs sidebars have no
 # backticks; api sidebar uses [`pkg`](url) format).
@@ -40,10 +42,6 @@ NO_DESCRIPTION = "无描述"
 def _now_iso() -> str:
     # ISO8601 with timezone; fromisoformat round-trips cleanly.
     return datetime.now(timezone.utc).isoformat()
-
-
-def _make_id(url: str) -> str:
-    return hashlib.sha1(url.encode("utf-8")).hexdigest()
 
 
 def _make_content_hash(
